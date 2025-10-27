@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Endpoints Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .test-box { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #45a049; }
+        .result { margin-top: 10px; padding: 10px; background: #f9f9f9; border-radius: 4px; font-family: monospace; white-space: pre-wrap; }
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; background: #ffebee; }
+        .info { border-left: 4px solid #2196F3; background: #e3f2fd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 API Endpoints Diagnostic Tool</h1>
+        
+        <div class="test-box">
+            <h3>Test 1: Forgot Password Endpoint</h3>
+            <p>This tests the exact endpoint your frontend is calling</p>
+            <button onclick="testForgotPassword()">Test Forgot Password</button>
+            <div id="forgot-result"></div>
+        </div>
+
+        <div class="test-box">
+            <h3>Test 2: Check CORS</h3>
+            <p>Verify cross-origin requests are allowed</p>
+            <button onclick="testCORS()">Test CORS</button>
+            <div id="cors-result"></div>
+        </div>
+
+        <div class="test-box">
+            <h3>Test 3: Server Status</h3>
+            <p>Check if Laravel server is running</p>
+            <button onclick="testServer()">Test Server</button>
+            <div id="server-result"></div>
+        </div>
+
+        <div class="test-box">
+            <h3>Test 4: All Student Routes</h3>
+            <p>Test all student auth endpoints</p>
+            <button onclick="testAllRoutes()">Test All Routes</button>
+            <div id="routes-result"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        async function testForgotPassword() {
+            const result = document.getElementById('forgot-result');
+            result.innerHTML = '<div class="result info">Testing...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/students/forgot-password`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        identifier: 'test@students.nu-lipa.edu.ph'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.innerHTML = `
+                        <div class="result success">
+                            <strong>✅ SUCCESS (${response.status})</strong><br>
+                            ${JSON.stringify(data, null, 2)}
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="result error">
+                            <strong>❌ FAILED (${response.status})</strong><br>
+                            ${JSON.stringify(data, null, 2)}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ ERROR</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        async function testCORS() {
+            const result = document.getElementById('cors-result');
+            result.innerHTML = '<div class="result info">Testing CORS...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/test`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                const corsHeaders = {
+                    'Access-Control-Allow-Origin': response.headers.get('Access-Control-Allow-Origin'),
+                    'Access-Control-Allow-Methods': response.headers.get('Access-Control-Allow-Methods'),
+                };
+                
+                result.innerHTML = `
+                    <div class="result success">
+                        <strong>✅ CORS Headers:</strong><br>
+                        ${JSON.stringify(corsHeaders, null, 2)}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ CORS ERROR</strong><br>
+                        ${error.message}<br><br>
+                        <strong>This usually means:</strong><br>
+                        1. Laravel server is not running<br>
+                        2. CORS middleware is not configured<br>
+                        3. Wrong port
+                    </div>
+                `;
+            }
+        }
+
+        async function testServer() {
+            const result = document.getElementById('server-result');
+            result.innerHTML = '<div class="result info">Checking server...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/test`);
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="result success">
+                        <strong>✅ Server is running!</strong><br>
+                        ${JSON.stringify(data, null, 2)}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="result error">
+                        <strong>❌ Server not responding</strong><br>
+                        ${error.message}<br><br>
+                        <strong>Please check:</strong><br>
+                        1. Is "php artisan serve" running?<br>
+                        2. Is it running on port 8000?<br>
+                        3. Check terminal for errors
+                    </div>
+                `;
+            }
+        }
+
+        async function testAllRoutes() {
+            const result = document.getElementById('routes-result');
+            result.innerHTML = '<div class="result info">Testing all routes...</div>';
+            
+            const routes = [
+                { method: 'POST', path: '/api/students/forgot-password', body: { identifier: 'test@students.nu-lipa.edu.ph' } },
+                { method: 'POST', path: '/api/students/reset-password', body: { identifier: 'test', reset_code: '123456', new_password: 'test123', new_password_confirmation: 'test123' } },
+                { method: 'POST', path: '/api/students/verify-reset-code', body: { identifier: 'test', reset_code: '123456' } },
+            ];
+            
+            let html = '';
+            
+            for (const route of routes) {
+                try {
+                    const response = await fetch(`${API_BASE}${route.path}`, {
+                        method: route.method,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                        },
+                        body: JSON.stringify(route.body)
+                    });
+                    
+                    const icon = response.ok ? '✅' : (response.status === 404 ? '❌' : '⚠️');
+                    html += `${icon} ${route.method} ${route.path} → ${response.status}<br>`;
+                } catch (error) {
+                    html += `❌ ${route.method} ${route.path} → ERROR: ${error.message}<br>`;
+                }
+            }
+            
+            result.innerHTML = `<div class="result">${html}</div>`;
+        }
+    </script>
+</body>
+</html>
+

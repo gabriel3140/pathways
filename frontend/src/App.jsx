@@ -1,0 +1,216 @@
+import React from 'react';
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
+import { Toaster } from '@/components/ui/sonner';
+import External_dashboard from './page/home';
+import External_dashboard2 from './page/home2';
+import Post_assessment from './page/post_assessment';
+import Evaluation_feedback from './SuperAdmin/page/evaluation_feedback';
+import S_notification from './subpage/s_notification';
+import News from './page/news';
+import News2 from './page/news2';
+import Login from './page/login';
+import ForgotPassword from './page/ForgotPassword';
+import About from './page/about';
+import About2 from './page/about2';
+import Contact from './page/contact';
+import Contact2 from './page/contact2';
+import Partners from './page/partners';
+import Partners2 from './page/partners2';
+import Studentsprofile from './subpage/studentsprofile';
+import Studentsactivitylogs from './subpage/studentsactivitylogs';
+import StudentApplications from './subpage/studentapplications';
+import StudentOngoingOjt from './subpage/student-ongoing-ojt';
+import StudentEvaluation from './subpage/student-evaluation';
+import PostInternshipAssessment from './subpage/postinternshipassessment';
+import Internship from './page/internship';
+import Company from './subpage/company';
+import Dashboard from './SuperAdmin/page/dashboard';
+import ReportsDashboard from './SuperAdmin/page/reports-dashboard';
+import Partnerships from './SuperAdmin/page/partnerships';
+import Students from './SuperAdmin/page/students';
+import UserManagement from './SuperAdmin/page/usermanagement';
+import Token from './SuperAdmin/page/token';
+import Analytics from './SuperAdmin/page/analytics';
+import Superadminprofile from './SuperAdmin/sub_page/superadminprofile';
+import Editpartners from './SuperAdmin/sub_page/editpartners';
+import Deletepartners from './SuperAdmin/sub_page/deletepartners';
+import Editstudent from './SuperAdmin/sub_page/editstudent';
+import Deletestudent from './SuperAdmin/sub_page/deletestudent';
+import Addpartners from './SuperAdmin/sub_page/addpartners';
+import Explorepartners from './SuperAdmin/page/explorepartners';
+import ExplorepartnersOnline from './SuperAdmin/page/explorepartners-online';
+import Student_management from './Admin/page/student_management';
+import Oversight_dashboard from './Admin/page/oversight_dashboard';
+import Evaluation_review from './Admin/page/evaluation_review';
+import Admin_partnerships from './Admin/page/admin_partners';
+import Dean_notification from './Admin/page/dean_notification';
+import Dean_profile from './Admin/subpage/dean_profile';
+import Engagement_summary from './Admin/page/engagement_summary';
+import Dean_activitylogs from './Admin/page/dean_activitylogs';
+import P_dashboard from './Industry/page/P_Dashboard';
+import P_activitylogs from './Industry/page/p_activitylogs';
+import Opportunities from './Industry/page/opportunities';
+import OpportunityDetailView from './Industry/page/OpportunityDetailView';
+import PartnerMatches from './Industry/page/partner-matches';
+import Application from './Industry/page/application';
+import Evaluation from './Industry/page/evaluation';
+import Ongoing from './Industry/page/ongoing';
+import Document from './Industry/page/document';
+import Industry_profile from './Industry/subpage/industry_profile';
+import Industry_notifications from './Industry/subpage/industry_notifications';
+import Auditlog from './SuperAdmin/page/auditlog';
+import Activitylogs from './SuperAdmin/page/activitylogs';
+import Moa_approval from './SuperAdmin/page/moa_approval';
+import A_dashboard from './Admin2/page/a_dashboard';
+import A_profile from './Admin2/subpage/A_profile';
+import Repository from './SuperAdmin/page/repository';
+import Partner_recommendation from './Admin2/page/partner_recommendation';
+import Onboarding from './Admin2/page/onboarding';
+import InternshipOversightModule from './Admin2/page/matching';
+import Endorsement from'./Admin2/page/endorsement';
+import A_notification from './Admin2/subpage/A_notification';
+import A_analytics from './Admin2/page/A_analytics';
+import A_activitylogs from './Admin2/page/a_activitylogs';
+import TokenManagement from './Admin2/page/token_management';
+import Application_review from './Sub-admin/page/application_review';
+import Internship_monitoring from './Sub-admin/page/internship_monitoring';
+import C_profile from './Sub-admin/subpage/c_profile';
+import Post_internship from './Sub-admin/page/post-internship';
+import Departmental_dashboard from './Sub-admin/page/departmental_dashboard';
+import Partner_interaction from './Sub-admin/page/partner_interaction';
+import Ad_notification from './Sub-admin/subpage/Ad_notification';
+import Report_summary from './Sub-admin/page/report_summary';
+import O_activitylogs from './Sub-admin/page/O_activitylogs';
+import Tokenregister from './subpage/tokenregister';
+import Token_input from './subpage/token_input';
+import Profilesetup from './subpage/profilesetup';
+import Analytics_reports from './SuperAdmin/page/analytics_reports';
+import Opportunity_management from './SuperAdmin/page/opportunity_management';
+import Validation from './SuperAdmin/page/validation';
+import Send_notification from './SuperAdmin/page/send_notification';
+import Opportunity_approval from './SuperAdmin/page/opportunity_approval';
+import Oversight from './Admin2/page/oversight';
+import Student_monitoring from './Admin2/page/student_monitoring';
+import A_evaluation_feedback from './Admin2/page/A_evaluation_feedback';
+import Oversight_dashboard2 from './Sub-admin/page/oversight_dashboard2';
+import Partner_engagement from './Sub-admin/page/partner_engagement';
+import Edit_manage from './Industry/page/edit_manage';
+import School_analytics from './Admin/page/school_analytics';
+import Partner_alignment from './Admin/page/partner_alignment';
+import D_account_management from './Admin/page/D_account_management';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Toaster />
+      <Routes>
+
+        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route path="/home" element={<External_dashboard/>} />
+        <Route path="/home2" element={<External_dashboard2/>} />
+        <Route path="/post_assessment" element={<Post_assessment/>} />
+        <Route path="/evaluation_feedback" element={<Evaluation_feedback/>} />
+        <Route path="/s_notification" element={<S_notification/>} />
+        <Route path="/news" element={<News/>} />
+        <Route path="/news2" element={<News2/>} />
+        <Route path="/login" element={<Login/>} />
+        <Route path="/forgot-password" element={<ForgotPassword/>} />
+        <Route path="/studentsprofile" element={<Studentsprofile/>} />
+        <Route path="/studentsactivitylogs" element={<Studentsactivitylogs/>} />
+        <Route path="/studentapplications" element={<StudentApplications/>} />
+        <Route path="/student-ongoing-ojt" element={<StudentOngoingOjt/>} />
+        <Route path="/student-evaluation" element={<StudentEvaluation/>} />
+        <Route path="/postinternshipassessment" element={<PostInternshipAssessment/>} />
+        <Route path="/reports-dashboard" element={<ReportsDashboard/>} />
+        <Route path="/about" element={<About/>} />
+         <Route path="/about2" element={<About2/>} />
+        <Route path="/internship" element={<Internship/>} />
+        <Route path="/contact" element={<Contact/>} />
+        <Route path="/partners" element={<Partners/>} />
+        <Route path="/contact2" element={<Contact2/>} />
+        <Route path="/partners2" element={<Partners2/>} />
+        <Route path="/company" element={<Company/>} />
+        <Route path="/dashboard" element={<Dashboard/>} />
+        <Route path="/partnerships" element={<Partnerships/>} />
+        <Route path="/students" element={<Students/>} />
+        <Route path="/usermanagement" element={<UserManagement/>} />
+        <Route path="/superadminprofile" element={<Superadminprofile/>} />
+        <Route path="/editpartners" element={<Editpartners/>} /> 
+        <Route path="/deletepartners" element={<Deletepartners/>} />
+        <Route path="/editstudent" element={<Editstudent/>} />
+        <Route path="/token" element={<Token/>} />
+        <Route path="/analytics" element={<Analytics/>} />
+        <Route path="/deletestudent" element={<Deletestudent/>} />
+        <Route path="/addpartners" element={<Addpartners/>} />
+        <Route path="/explorepartners" element={<Explorepartners/>} />
+        <Route path="/explorepartners-online" element={<ExplorepartnersOnline/>} />
+        <Route path="/student_management" element={<Student_management/>} />
+        <Route path="/oversight_dashboard" element={<Oversight_dashboard/>} />
+        <Route path="/evaluation_review" element={<Evaluation_review/>} />
+        <Route path="/admin_partnerships" element={<Admin_partnerships/>} />
+        <Route path="/engagement_summary" element={<Engagement_summary/>} />
+        <Route path="/dean_activitylogs" element={<Dean_activitylogs/>} />
+        <Route path="/dean_notification" element={<Dean_notification/>} />
+        <Route path="/dean_profile" element={<Dean_profile/>} />
+        <Route path="/p_dashboard" element={<P_dashboard/>} />
+        <Route path="/p_activitylogs" element={<P_activitylogs/>} />
+        <Route path="/opportunities" element={<Opportunities/>} />
+        <Route path="/immersion-opportunities/:id" element={<OpportunityDetailView/>} />
+        <Route path="/partner-matches/:id" element={<PartnerMatches/>} />
+        <Route path="/application" element={<Application/>} />
+        <Route path="/evaluation" element={<Evaluation/>} />
+        <Route path="/ongoing" element={<Ongoing/>} />
+        <Route path="/documents" element={<Document/>} />
+        <Route path="/industry_profile" element={<Industry_profile/>} />
+        <Route path="/industry_notifications" element={<Industry_notifications/>} />
+        <Route path="/moa_approval" element={<Moa_approval/>} />
+        <Route path="/auditlog" element={<Auditlog/>} />
+        <Route path="/activitylogs" element={<Activitylogs/>} />
+        <Route path="/a_dashboard" element={<A_dashboard/>} />
+        <Route path="/a_profile" element={<A_profile/>} />
+        <Route path="/repository" element={<Repository/>} />
+        <Route path="/partner_recommendation" element={<Partner_recommendation/>} />
+        <Route path="/onboarding" element={<Onboarding/>} />
+        <Route path="/matching" element={<InternshipOversightModule/>} />
+        <Route path="/monitoring" element={<Students/>} />
+        <Route path="/endorsement" element={<Endorsement/>} />
+        <Route path="/a_notification" element={<A_notification/>} />
+        <Route path="/a_analytics" element={<A_analytics/>} />
+        <Route path="/a_activitylogs" element={<A_activitylogs/>} />
+        <Route path="/token_management" element={<TokenManagement/>} />
+        <Route path="/application_review" element={<Application_review/>} />
+        <Route path="/internship_monitoring" element={<Internship_monitoring/>} />
+        <Route path="/c_profile" element={<C_profile/>} />
+        <Route path="/post_internship" element={<Post_internship/>} />
+        <Route path="/departmental_dashboard" element={<Departmental_dashboard/>} />
+        <Route path="/partner_interaction" element={<Partner_interaction/>} />
+        <Route path="/ad_notification" element={<Ad_notification/>} />
+        <Route path="/report_summary" element={<Report_summary/>} />
+        <Route path="/o_activitylogs" element={<O_activitylogs/>} />
+        <Route path="/tokenregister" element={<Tokenregister/>} />
+        <Route path="/token_input" element={<Token_input/>} />
+        <Route path="/profilesetup" element={<Profilesetup/>} />
+        <Route path="/analytics_reports" element={<Analytics_reports/>} />
+        <Route path="/opportunity_management" element={<Opportunity_management/>} />
+        <Route path="/validation" element={<Validation/>} />
+        <Route path="/send_notification" element={<Send_notification/>} />
+        <Route path="/opportunity_approval" element={<Opportunity_approval/>} />
+        <Route path="/oversight" element={<Oversight/>} />
+        <Route path="/matching_oversight" element={<InternshipOversightModule/>} />
+        <Route path="/student_monitoring" element={<Student_monitoring/>} />
+        <Route path="/A_evaluation_feedback" element={<A_evaluation_feedback/>} />
+        <Route path="/oversight_dashboard2" element={<Oversight_dashboard2/>} />
+        <Route path="/partner_engagement" element={<Partner_engagement/>} />
+        <Route path="/edit_manage" element={<Edit_manage/>} />
+        <Route path="/school_analytics" element={<School_analytics/>} />
+        <Route path="/partner_alignment" element={<Partner_alignment/>} />
+        <Route path="/D_account_management" element={<D_account_management/>} />
+
+
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
